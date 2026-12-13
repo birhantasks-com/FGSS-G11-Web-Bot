@@ -1,7 +1,7 @@
 from telegram import Update
 from telegram.ext import ContextTypes
 
-from config import BOT_USERNAME, CONTACT_URL, GRIEVANCE_URL, LAST_MENU_MESSAGE, RATING_URL, WEB_LEARNING_URL
+from config import BOT_USERNAME, CONTACT_URL, GRIEVANCE_URL, LAST_MENU_MESSAGE
 from database import (
     format_ads_page,
     get_saved_group_id,
@@ -25,6 +25,7 @@ from keyboard import (
     build_ads_page_keyboard,
     build_close_view_keyboard,
     build_del_page_keyboard,
+    build_link_view_keyboard,
 )
 from views import (
     clear_previous_messages,
@@ -211,20 +212,37 @@ async def on_text_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     if text == BTN_VIEW_ADS:
         await _open_view_ads(chat.id, context, page=0)
     elif text == BTN_OPEN_BOT:
-        bot_link = f"https://t.me/{BOT_USERNAME.lstrip('@')}"
-        await send_single_view(
-            chat_id=chat.id,
-            context=context,
-            text=f"🤖 *Open Bot:*\n[Click here to open the Bot in DM]({bot_link})",
-            reply_markup=build_close_view_keyboard(),
-        )
+        bot_username = BOT_USERNAME.lstrip("@")
+        if bot_username and bot_username != "YOUR_BOT_USERNAME":
+            bot_link = f"https://t.me/{bot_username}"
+            await send_single_view(
+                chat_id=chat.id,
+                context=context,
+                text="🤖 *Open Bot*\n\nTap the button below to open the bot in DM:",
+                reply_markup=build_link_view_keyboard("🤖 Open Bot in DM", bot_link),
+            )
+        else:
+            await send_single_view(
+                chat_id=chat.id,
+                context=context,
+                text="🤖 *Open Bot*\n\nBot link is not configured yet.",
+                reply_markup=build_close_view_keyboard(),
+            )
     elif text == BTN_OPEN_DA_CONTACT:
-        await send_single_view(
-            chat_id=chat.id,
-            context=context,
-            text=f"📡 *Open D.A Contact:*\n[Click here to open D.A Contact]({GRIEVANCE_URL})",
-            reply_markup=build_close_view_keyboard(),
-        )
+        if GRIEVANCE_URL:
+            await send_single_view(
+                chat_id=chat.id,
+                context=context,
+                text="📡 *Open D.A Contact*\n\nTap the button below to open D.A Contact:",
+                reply_markup=build_link_view_keyboard("📡 Open D.A Contact", GRIEVANCE_URL),
+            )
+        else:
+            await send_single_view(
+                chat_id=chat.id,
+                context=context,
+                text="📡 *Open D.A Contact*\n\nD.A Contact link is not configured yet.",
+                reply_markup=build_close_view_keyboard(),
+            )
     elif text == BTN_ABOUT_US:
         await send_single_view(
             chat_id=chat.id,
@@ -263,14 +281,14 @@ async def on_text_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await send_single_view(
             chat_id=chat.id,
             context=context,
-            text=f"💻 *Web Learning*\n\nExplore learning resources: [Open Web Learning]({WEB_LEARNING_URL})",
+            text="💻 *Web Learning*\n\nComing Soon!!",
             reply_markup=build_close_view_keyboard(),
         )
     elif text == BTN_RATING:
         await send_single_view(
             chat_id=chat.id,
             context=context,
-            text=f"💫 *Rating*\n\nShare your feedback or rating: [Rate / Feedback]({RATING_URL})",
+            text="💫 *Rating*\n\nComing Soon!!",
             reply_markup=build_close_view_keyboard(),
         )
     elif text == BTN_RULES:
