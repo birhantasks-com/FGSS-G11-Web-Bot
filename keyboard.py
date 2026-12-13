@@ -93,3 +93,12 @@ def build_ad_detail_keyboard(page: int) -> InlineKeyboardMarkup:
 
 def build_close_view_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup([[InlineKeyboardButton("❌ Close", callback_data="close_view")]])
+
+
+def build_link_view_keyboard(button_text: str, url: str) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        [
+            [InlineKeyboardButton(button_text, url=url)],
+            [InlineKeyboardButton("❌ Close", callback_data="close_view")],
+        ]
+    )
