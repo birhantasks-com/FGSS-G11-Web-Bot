@@ -5,9 +5,9 @@ BOT_TOKEN: str = os.environ.get("BOT_TOKEN", "").strip()
 BOT_USERNAME: str = os.environ.get("BOT_USERNAME", "FGSS_WebBot").lstrip("@").strip()
 
 GRIEVANCE_URL: str = os.environ.get("GRIEVANCE_URL", "https://t.me/DAGrievance?direct").strip()
-CONTACT_URL: str = os.environ.get("CONTACT_URL", "https://t.me/FGSS_WebBot").strip()
-WEB_LEARNING_URL: str = os.environ.get("Coming soon", "").strip()
-RATING_URL: str = os.environ.get("RATING_URL", "").strip()
+CONTACT_URL: str = os.environ.get("CONTACT_URL", "Cooming Soon!").strip()
+WEB_LEARNING_URL: str = os.environ.get("Coming Soon!", "").strip()
+RATING_URL: str = os.environ.get("RATING_URL", "Coming Soon!").strip()
 
 AUTO_DELETE_SECONDS: int = int(os.environ.get("AUTO_DELETE_SECONDS", "60"))
 ADS_PER_PAGE: int = 5
