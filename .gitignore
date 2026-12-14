@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 .trashed-*
+__pycache__/
+*.py[cod]
+.trashed-*
