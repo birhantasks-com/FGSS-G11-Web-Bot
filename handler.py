@@ -211,7 +211,7 @@ async def on_text_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 
     if text == BTN_VIEW_ADS:
         await _open_view_ads(chat.id, context, page=0)
-        elif text == BTN_OPEN_BOT:
+    elif text == BTN_OPEN_BOT:
         bot_username = (BOT_USERNAME or "FGSS_WebBot").lstrip("@").strip()
         if not bot_username or bot_username == "YOUR_BOT_USERNAME":
             bot_username = "FGSS_WebBot"
@@ -222,8 +222,6 @@ async def on_text_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
             text="🤖 *Open Bot*\n\nTap the button below to open the bot in DM:",
             reply_markup=build_link_view_keyboard("🤖 Open Bot in DM", bot_link),
         )
-
-
     elif text == BTN_OPEN_DA_CONTACT:
         if GRIEVANCE_URL:
             await send_single_view(

@@ -51,7 +51,9 @@ def build_ads_page_keyboard(total_ads: int, page: int, total_pages: int) -> Inli
     keyboard: list[list[InlineKeyboardButton]] = []
 
     for i in range(total_ads):
-        keyboard.append([InlineKeyboardButton(f"📢 View AD #{i + 1}", callback_data=f"ad_view:{i}:{page}")])
+        keyboard.append(
+            [InlineKeyboardButton(f"📢 View AD #{i + 1}", callback_data=f"ad_view:{i}:{page}")]
+        )
 
     nav_row: list[InlineKeyboardButton] = []
     if page > 0:
@@ -69,7 +71,9 @@ def build_del_page_keyboard(total_ads: int, page: int, total_pages: int) -> Inli
     keyboard: list[list[InlineKeyboardButton]] = []
 
     for i in range(total_ads):
-        keyboard.append([InlineKeyboardButton(f"🗑 Delete #{i + 1}", callback_data=f"ad_del:{i}:{page}")])
+        keyboard.append(
+            [InlineKeyboardButton(f"🗑 Delete #{i + 1}", callback_data=f"ad_del:{i}:{page}")]
+        )
 
     nav_row: list[InlineKeyboardButton] = []
     if page > 0:
@@ -91,10 +95,6 @@ def build_ad_detail_keyboard(page: int) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(keyboard)
 
 
-def build_close_view_keyboard() -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup([[InlineKeyboardButton("❌ Close", callback_data="close_view")]])
-
-
 def build_link_view_keyboard(button_text: str, url: str) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
         [
@@ -102,3 +102,7 @@ def build_link_view_keyboard(button_text: str, url: str) -> InlineKeyboardMarkup
             [InlineKeyboardButton("❌ Close", callback_data="close_view")],
         ]
     )
+
+
+def build_close_view_keyboard() -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup([[InlineKeyboardButton("❌ Close", callback_data="close_view")]])

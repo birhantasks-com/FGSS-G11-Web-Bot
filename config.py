@@ -1,24 +1,21 @@
+import asyncio
 import os
 
-try:
-    from bot_token import BOT_TOKEN as FILE_TOKEN
-except Exception:
-    FILE_TOKEN = ""
+BOT_TOKEN: str = os.environ.get("BOT_TOKEN", "").strip()
+BOT_USERNAME: str = os.environ.get("BOT_USERNAME", "FGSS_WebBot").lstrip("@").strip()
 
-TOKEN = FILE_TOKEN or os.environ.get("BOT_TOKEN", "")
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ADS_FILE = os.path.join(BASE_DIR, "ads_data.json")
-CONFIG_FILE = os.path.join(BASE_DIR, "group_config.json")
+GRIEVANCE_URL: str = os.environ.get("GRIEVANCE_URL", "https://t.me/DAGrievance?direct").strip()
+CONTACT_URL: str = os.environ.get("CONTACT_URL", "https://t.me/FGSS_WebBot").strip()
+WEB_LEARNING_URL: str = os.environ.get("Coming soon", "").strip()
+RATING_URL: str = os.environ.get("RATING_URL", "").strip()
 
-GRIEVANCE_URL = "https://t.me/DAGrievance?direct"
-BOT_USERNAME = os.environ.get("BOT_USERNAME", "FGSS_G11_Web_Bot")
-WEB_LEARNING_URL = os.environ.get("WEB_LEARNING_URL", "https://example.com")
-CONTACT_URL = os.environ.get("CONTACT_URL", GRIEVANCE_URL)
-RATING_URL = os.environ.get("RATING_URL", GRIEVANCE_URL)
+AUTO_DELETE_SECONDS: int = int(os.environ.get("AUTO_DELETE_SECONDS", "60"))
+ADS_PER_PAGE: int = 5
 
-ADS_PER_PAGE = 5
-AUTO_DELETE_SECONDS = 60
+ADS_FILE: str = os.environ.get("ADS_FILE", "ads_data.json").strip()
+CONFIG_FILE: str = os.environ.get("CONFIG_FILE", "bot_config.json").strip()
+META_FILE: str = os.environ.get("META_FILE", "bot_meta.json").strip()
 
-LAST_MENU_MESSAGE: dict[int, int] = {}
 LAST_VIEW_MESSAGE: dict[int, int] = {}
-DELETE_TASKS: dict[tuple[int, int], object] = {}
+LAST_MENU_MESSAGE: dict[int, int] = {}
+DELETE_TASKS: dict[tuple[int, int], asyncio.Task] = {}
