@@ -14,7 +14,7 @@ from handler import (
     cancel_cmd,
     del_ad_cmd,
     handle_callback,
-    on_text_message,
+    on_user_message,
     start_cmd,
 )
 
@@ -36,7 +36,7 @@ def main() -> None:
     app.add_handler(CommandHandler("cancel", cancel_cmd))
 
     app.add_handler(CallbackQueryHandler(handle_callback))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text_message))
+    app.add_handler(MessageHandler(~filters.COMMAND, on_user_message))
 
     logging.info("FGSS G11 Web Bot is running...")
     app.run_polling(allowed_updates=Update.ALL_TYPES)

@@ -1,108 +1,120 @@
-from telegram import (
-    InlineKeyboardButton,
-    InlineKeyboardMarkup,
-    KeyboardButton,
-    ReplyKeyboardMarkup,
-)
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup
 
-BTN_VIEW_ADS = "📢 View ADs"
+# Shared / URL Buttons
 BTN_OPEN_BOT = "🤖 Open Bot"
-BTN_OPEN_DA_CONTACT = "📡 Open D.A Contact"
-BTN_ABOUT_US = "ℹ️ About Us"
-BTN_CONTACT = "☎️ Contact"
-BTN_ADD_ADS = "➕ Add ADs"
-BTN_DELETE_ADS = "🗑 Delete ADs"
+BTN_DA_CONTACT = "📡 D.A Contact"
+BTN_DA_GROUP = "👥 D.A Group"
+
+# DM Menu Buttons
+BTN_VIEW_ADS = "📢 View ADs"
+BTN_RULES = "🗞 Rules"
 BTN_WEB_LEARNING = "💻 Web Learning"
 BTN_RATING = "💫 Rating"
-BTN_RULES = "🧾 Rules"
+BTN_CONTACT = "☎️ Contact"
+BTN_ABOUT_US = "ℹ️ About Us"
+
+# DM Admin / Owner Buttons
+BTN_ADD_ADS = "➕ Add ADs"
+BTN_EDIT_ADS = "🖍 Edit ADs"
+BTN_DELETE_ADS = "❌ Delete ADs"
+
+NUM_BUTTONS = ["1⃣", "2⃣", "3⃣", "4⃣", "5⃣"]
 
 
-def build_group_reply_keyboard() -> ReplyKeyboardMarkup:
-    rows: list[list[KeyboardButton]] = [
-        [KeyboardButton(BTN_VIEW_ADS), KeyboardButton(BTN_OPEN_BOT)],
-        [KeyboardButton(BTN_OPEN_DA_CONTACT), KeyboardButton(BTN_ABOUT_US)],
-        [KeyboardButton(BTN_CONTACT), KeyboardButton(BTN_RATING)],
-        [KeyboardButton(BTN_RULES)],
-    ]
-    return ReplyKeyboardMarkup(
-        rows,
-        resize_keyboard=True,
-        is_persistent=True,
-    )
-
-
-def build_dm_reply_keyboard(is_admin: bool = False) -> ReplyKeyboardMarkup:
-    rows: list[list[KeyboardButton]] = [
-        [KeyboardButton(BTN_WEB_LEARNING), KeyboardButton(BTN_VIEW_ADS), KeyboardButton(BTN_RULES)],
-        [KeyboardButton(BTN_OPEN_DA_CONTACT), KeyboardButton(BTN_ABOUT_US)],
-        [KeyboardButton(BTN_CONTACT), KeyboardButton(BTN_RATING)],
-    ]
-    if is_admin:
-        rows.append([KeyboardButton(BTN_ADD_ADS), KeyboardButton(BTN_DELETE_ADS)])
-
-    return ReplyKeyboardMarkup(
-        rows,
-        resize_keyboard=True,
-        is_persistent=True,
-    )
-
-
-def build_ads_page_keyboard(total_ads: int, page: int, total_pages: int) -> InlineKeyboardMarkup:
-    keyboard: list[list[InlineKeyboardButton]] = []
-
-    for i in range(total_ads):
-        keyboard.append(
-            [InlineKeyboardButton(f"📢 View AD #{i + 1}", callback_data=f"ad_view:{i}:{page}")]
-        )
-
-    nav_row: list[InlineKeyboardButton] = []
-    if page > 0:
-        nav_row.append(InlineKeyboardButton("⬅️ Prev", callback_data=f"ads_page:{page - 1}"))
-    if page < total_pages - 1:
-        nav_row.append(InlineKeyboardButton("Next ➡️", callback_data=f"ads_page:{page + 1}"))
-    if nav_row:
-        keyboard.append(nav_row)
-
-    keyboard.append([InlineKeyboardButton("❌ Close", callback_data="close_view")])
-    return InlineKeyboardMarkup(keyboard)
-
-
-def build_del_page_keyboard(total_ads: int, page: int, total_pages: int) -> InlineKeyboardMarkup:
-    keyboard: list[list[InlineKeyboardButton]] = []
-
-    for i in range(total_ads):
-        keyboard.append(
-            [InlineKeyboardButton(f"🗑 Delete #{i + 1}", callback_data=f"ad_del:{i}:{page}")]
-        )
-
-    nav_row: list[InlineKeyboardButton] = []
-    if page > 0:
-        nav_row.append(InlineKeyboardButton("⬅️ Prev", callback_data=f"del_page:{page - 1}"))
-    if page < total_pages - 1:
-        nav_row.append(InlineKeyboardButton("Next ➡️", callback_data=f"del_page:{page + 1}"))
-    if nav_row:
-        keyboard.append(nav_row)
-
-    keyboard.append([InlineKeyboardButton("❌ Close", callback_data="close_view")])
-    return InlineKeyboardMarkup(keyboard)
-
-
-def build_ad_detail_keyboard(page: int) -> InlineKeyboardMarkup:
-    keyboard = [
-        [InlineKeyboardButton("⬅️ Back to List", callback_data=f"ads_page:{page}")],
-        [InlineKeyboardButton("❌ Close", callback_data="close_view")],
-    ]
-    return InlineKeyboardMarkup(keyboard)
-
-
-def build_link_view_keyboard(button_text: str, url: str) -> InlineKeyboardMarkup:
+def build_group_inline_keyboard(bot_username: str, grievance_url: str, da_group_url: str) -> InlineKeyboardMarkup:
+    clean_user = (bot_username or "FGSS_WebBot").lstrip("@").strip() or "FGSS_WebBot"
+    bot_url = f"https://t.me/{clean_user}"
     return InlineKeyboardMarkup(
         [
-            [InlineKeyboardButton(button_text, url=url)],
-            [InlineKeyboardButton("❌ Close", callback_data="close_view")],
+            [
+                InlineKeyboardButton(BTN_OPEN_BOT, url=bot_url),
+                InlineKeyboardButton(BTN_DA_CONTACT, url=grievance_url),
+            ],
+            [
+                InlineKeyboardButton(BTN_DA_GROUP, url=da_group_url),
+            ],
+        ]
+    )
+
+
+def build_dm_main_keyboard(is_admin: bool) -> ReplyKeyboardMarkup:
+    rows = [
+        [BTN_VIEW_ADS, BTN_DA_CONTACT],
+        [BTN_RULES, BTN_WEB_LEARNING],
+        [BTN_DA_GROUP, BTN_RATING],
+        [BTN_CONTACT, BTN_ABOUT_US],
+    ]
+    if is_admin:
+        rows.append([BTN_ADD_ADS, BTN_EDIT_ADS])
+        rows.append([BTN_DELETE_ADS])
+    return ReplyKeyboardMarkup(rows, resize_keyboard=True)
+
+
+def build_link_view_keyboard(label: str, url: str) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        [
+            [InlineKeyboardButton(label, url=url)],
+            [InlineKeyboardButton("❌ Cancel", callback_data="close_view")],
         ]
     )
 
 
 def build_close_view_keyboard() -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup([[InlineKeyboardButton("❌ Close", callback_data="close_view")]])
+    return InlineKeyboardMarkup(
+        [[InlineKeyboardButton("❌ Cancel", callback_data="close_view")]]
+    )
+
+
+def build_ads_page_keyboard(
+    chunk_len: int,
+    page: int,
+    total_pages: int,
+    action_prefix: str = "ad_view",
+    page_prefix: str = "ads_page",
+    show_back_on_first: bool = True,
+) -> InlineKeyboardMarkup:
+    rows: list[list[InlineKeyboardButton]] = []
+
+    if chunk_len > 0:
+        num_row = [
+            InlineKeyboardButton(NUM_BUTTONS[i], callback_data=f"{action_prefix}:{i}:{page}")
+            for i in range(min(chunk_len, 5))
+        ]
+        rows.append(num_row)
+
+    nav_row: list[InlineKeyboardButton] = []
+    if page > 0:
+        nav_row.append(InlineKeyboardButton("⬅️ Back", callback_data=f"{page_prefix}:{page - 1}"))
+    elif show_back_on_first:
+        nav_row.append(InlineKeyboardButton("⬅️ Back", callback_data="close_view"))
+
+    if page + 1 < total_pages:
+        nav_row.append(InlineKeyboardButton("➡️ Next", callback_data=f"{page_prefix}:{page + 1}"))
+
+    if nav_row:
+        rows.append(nav_row)
+
+    rows.append([InlineKeyboardButton("❌ Cancel", callback_data="close_view")])
+    return InlineKeyboardMarkup(rows)
+
+
+def build_ad_detail_keyboard(page: int) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        [
+            [InlineKeyboardButton("⬅️ Back", callback_data=f"ads_page:{page}")],
+            [InlineKeyboardButton("❌ Cancel", callback_data="close_view")],
+        ]
+    )
+
+
+def build_edit_choice_keyboard(actual_idx: int, page: int) -> InlineKeyboardMarkup:
+    return InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton("📝 Edit Title", callback_data=f"edit_field:title:{actual_idx}:{page}"),
+                InlineKeyboardButton("📄 Edit Content", callback_data=f"edit_field:content:{actual_idx}:{page}"),
+            ],
+            [InlineKeyboardButton("⬅️ Back", callback_data=f"edit_page:{page}")],
+            [InlineKeyboardButton("❌ Cancel", callback_data="close_view")],
+        ]
+    )
