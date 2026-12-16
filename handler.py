@@ -269,14 +269,20 @@ async def on_user_message(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     user = update.effective_user
     msg = update.message
     is_group = chat.type in ("group", "supergroup")
-
-    # Group relies purely on direct Inline URL buttons; do not post reply text on normal chat messages.
-    if is_group:
-        set_saved_group_id(chat.id)
-        return
-
     text = (msg.text or "").strip()
     ad_step = context.user_data.get("ad_step")
+
+    # Group relies purely on direct Inline URL buttons; keep the menu anchored at the bottom.
+    if is_group:
+        set_saved_group_id(chat.id)
+        await send_main_menu(
+            chat_id=chat.id,
+            user_id=user.id,
+            is_group=True,
+            context=context,
+            full_welcome=False,
+        )
+        return
 
     # Handle multi-step Add / Edit AD flows in DM
     if ad_step and not text.startswith("/"):
