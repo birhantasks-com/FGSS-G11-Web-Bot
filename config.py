@@ -3,7 +3,7 @@ import os
 BOT_TOKEN: str = os.environ.get("BOT_TOKEN", "").strip()
 BOT_USERNAME: str = os.environ.get("BOT_USERNAME", "FGSS_WebBot").lstrip("@").strip()
 
-GRIEVANCE_URL: str = os.environ.get("GRIEVANCE_URL", "https://t.me/DAGrievance?direct").strip()
+GRIEVANCE_URL: str = os.environ.get("GRIEVANCE_URL", "https://t.me/DA_ContactBot").strip()
 DA_GROUP_URL: str = os.environ.get("DA_GROUP_URL", "https://t.me/DA_TopicGroup").strip()
 CONTACT_URL: str = os.environ.get("CONTACT_URL", "").strip()
 WEB_LEARNING_URL: str = os.environ.get("WEB_LEARNING_URL", "").strip()

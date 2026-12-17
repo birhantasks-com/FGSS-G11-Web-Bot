@@ -8,7 +8,8 @@ from keyboard import build_dm_main_keyboard, build_group_inline_keyboard
 
 ABOUT_US_TEXT = (
     "ስለ እኛ (About Us) – T.G Bot\n\n"
-    "እንኳን ወደ T.G Bot በደህና መጡ! 🤖 T.G Bot በFGSS የ11ኛ ክፍል Web Development ተማሪዎች "
+    "እንኳን ወደ T.G Bot በደህና መጡ!"
+    "🤖 T.G Bot በFGSS ለ11ኛ ክፍል Web Development ተማሪዎች "
     "የተዘጋጀ ዘመናዊ ቻትቦት ነው። ዓላማችን በቴክኖሎጂ እገዛ ቀላል፣ ፈጣንና ጠቃሚ የመረጃ ልውውጥ ማቅረብ ነው። 💻"
 )
 
@@ -146,7 +147,7 @@ async def send_main_menu(
         group_text = (
             "👋 <b>Welcome to FGSS G11 Web Bot!</b>\n\nUse the buttons below:"
             if full_welcome
-            else "📌 <b>FGSS G11 Web Bot Menu</b>"
+            else "🏠 <b>FGSS G11 Web Bot Menu</b>"
         )
         sent = await context.bot.send_message(
             chat_id=chat_id,
